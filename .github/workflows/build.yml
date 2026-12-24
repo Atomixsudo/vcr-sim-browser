@@ -27,3 +27,19 @@ jobs:
 
       - name: Compile VCR audio
         run: em++ -std=c++17 -O3 -pthread -I. -c vcr_audio.cpp -o vcr_audio.o
+
+      - name: Link WebAssembly module
+        run: |
+          em++ -pthread vcr_core.o vcr_audio.o \
+            --no-entry -O3 \
+            -sALLOW_MEMORY_GROWTH=1 \
+            -sENVIRONMENT=web,worker \
+            -o vcr_engine.js
+
+      - name: Upload WebAssembly files
+        uses: actions/upload-artifact@v4
+        with:
+          name: vcr-engine-wasm
+          path: |
+            vcr_engine.js
+            vcr_engine.wasm
