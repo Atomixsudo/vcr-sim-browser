@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171915">
+  <title>VCR SIM — Browser Port</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">VCR<span>SIM</span></div>
+      <div class="status"><i></i> BROWSER PORT / ENGINE NOT CONNECTED</div>
+    </header>
+
+    <section class="deck">
+      <div class="screen-wrap">
+        <div class="screen-head"><span>VIDEO MONITOR</span><span id="screenStatus">NO TAPE LOADED</span></div>
+        <div class="screen" id="screen">
+          <video id="video" playsinline controls></video>
+          <div class="empty" id="empty">
+            <div class="empty-mark">▶</div>
+            <strong>INSERT TAPE</strong>
+            <small>Choose a video file to preview it here.</small>
+          </div>
+          <div class="osd">CH 03&nbsp;&nbsp; SP&nbsp;&nbsp; PLAY</div>
+        </div>
+        <div class="transport">
+          <label class="load">LOAD VIDEO<input id="file" type="file" accept="video/*"></label>
+          <button id="play" disabled>▶ PLAY</button>
+          <button id="pause" disabled>Ⅱ PAUSE</button>
+          <button id="stop" disabled>■ STOP</button>
+          <span class="time" id="time">00:00</span>
+        </div>
+      </div>
+
+      <aside class="controls">
+        <div class="panel-title">TAPE DECK <span>01</span></div>
+        <label class="field">TAPE PRESET
+          <select id="preset">
+            <option value="tape 5 clean">Tape 5 — Clean</option>
+            <option value="tape 3 good">Tape 3 — Good</option>
+            <option value="tape 2 ok">Tape 2 — OK</option>
+            <option value="tape 7 tired">Tape 7 — Tired</option>
+            <option value="tape 1 stretched">Tape 1 — Stretched</option>
+            <option value="tape 6 chewed">Tape 6 — Chewed</option>
+          </select>
+        </label>
+        <div class="group">
+          <div class="group-head">TAPE CONDITION <span>ENGINE PARAMS</span></div>
+          <label class="slider">Tracking <output>0.03</output><input type="range" min="0" max="1" step=".01" value=".03" data-param="track"></label>
+          <label class="slider">Dropouts <output>0.004</output><input type="range" min="0" max=".1" step=".001" value=".004" data-param="drop_rate"></label>
+          <label class="slider">Wear <output>0.00</output><input type="range" min="0" max="1" step=".01" value="0" data-param="wear"></label>
+          <label class="slider">Head noise <output>0.012</output><input type="range" min="0" max=".2" step=".001" value=".012" data-param="head_noise"></label>
+          <label class="slider">Chroma noise <output>0.90</output><input type="range" min="0" max="3" step=".01" value=".9" data-param="chroma_noise"></label>
+          <label class="slider">Color bleed <output>0.00</output><input type="range" min="0" max="1" step=".01" value="0" data-param="cbleed"></label>
+        </div>
+        <div class="group">
+          <div class="group-head">PLAYBACK <span>FORMAT</span></div>
+          <label class="field">TAPE SPEED
+            <select id="speed"><option value="0">SP</option><option value="1">LP</option><option value="2">EP</option></select>
+          </label>
+          <label class="slider">Noise reduction <output>2.00</output><input type="range" min="0" max="5" step=".05" value="2" data-param="nr"></label>
+          <label class="slider">Sharpness <output>0.32</output><input type="range" min="0" max="1" step=".01" value=".32" data-param="sharp"></label>
+        </div>
+        <p class="engine-note">The controls are mapped to parameter names from the repository's C++ engine. Video preview works; VCR processing will activate after the WebAssembly build is connected.</p>
+      </aside>
+    </section>
+    <footer><span>VCR SIM / UNOFFICIAL BROWSER PORT</span><span>720 × 480 · 29.97 FPS TARGET</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
