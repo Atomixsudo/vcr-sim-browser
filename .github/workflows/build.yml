@@ -1,0 +1,29 @@
+name: Build VCR Sim WebAssembly
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Emscripten
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: latest
+
+      - name: Check compiler
+        run: em++ --version
+
+      - name: Verify engine files
+        run: |
+          test -f vcr_core.cpp
+          test -f vcr_audio.cpp
+          test -f vcr_core.h
+          test -f pocketfft_hdronly.h
