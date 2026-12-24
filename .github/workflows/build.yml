@@ -1,3 +1,4 @@
+
 name: Build VCR Sim WebAssembly
 
 on:
@@ -21,9 +22,8 @@ jobs:
       - name: Check compiler
         run: em++ --version
 
-      - name: Verify engine files
-        run: |
-          test -f vcr_core.cpp
-          test -f vcr_audio.cpp
-          test -f vcr_core.h
-          test -f pocketfft_hdronly.h
+      - name: Compile VCR core
+        run: em++ -std=c++17 -O3 -pthread -I. -c vcr_core.cpp -o vcr_core.o
+
+      - name: Compile VCR audio
+        run: em++ -std=c++17 -O3 -pthread -I. -c vcr_audio.cpp -o vcr_audio.o
